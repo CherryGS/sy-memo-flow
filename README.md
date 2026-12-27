@@ -10,12 +10,12 @@ Browse the lists in your Daily Notes as a single feed grouped by date. Find a li
 
 1. Enable **Memo Flow** in SiYuan. Open it from the top bar.
 2. Click the gear beside the search field. Choose a **Writable notebook**. SiYuan saves this choice in the current workspace. Leave it unset to browse and search without writing.
-3. Open today’s Daily Note in that notebook. If it doesn’t exist, create it in SiYuan, then click **Refresh** in Memo Flow.
-4. Click **New memo** beside **Today**. Type a line, press `Esc` to return to the preview, then open the Daily Note to see the new list item.
+3. Click **New memo** beside **Today** or double-click blank space in the feed. If today’s Daily Note is missing, Memo Flow creates it using the selected notebook’s Daily Note path and template.
+4. Type a line, press `Esc` to return to the preview, then open the Daily Note to see the new list item.
 
-![Settings for the writable notebook, date order and memo order](screenshots/settings-en.png)
+![Settings for date order, memo order, minimum preview height and the writable notebook](screenshots/settings-en.png)
 
-The feed includes Daily Notes from all open notebooks. You can add, edit and delete memos only in existing Daily Notes in the selected notebook. Writing uses the native editor in SiYuan **3.9.1**. Finish editing and resolve any unconfirmed changes before switching notebooks.
+The feed includes Daily Notes from all open notebooks. You can add, edit and delete memos only in the selected notebook. Browsing, searching and refreshing never create Daily Notes. Writing uses the native editor in SiYuan **3.9.1**. Finish editing and resolve any unconfirmed changes before switching notebooks.
 
 ## How a note becomes a feed
 
@@ -36,11 +36,17 @@ Memo Flow reads the date from SiYuan’s Daily Note attributes. It uses the **fi
 
 This note contributes two memos. Both errands at the bookshop stay together. The parcel belongs to a second list and stays out of the feed.
 
-The feed covers the 30 most recent distinct Daily Note dates. In settings, **Date order** controls which day appears first. **Memo order** controls the order within each day. Neither setting rearranges the original list.
+The feed starts with the 30 most recent distinct Daily Note dates. Scroll near the bottom to load 30 earlier dates at a time. If you choose oldest first in **Date order**, scroll up instead. You can also click **Load older memos**.
+
+In settings, **Memo order** controls the order within each day. Neither setting rearranges the original list.
+
+Long memos show the first three lines by default. In settings, enter a pixel value such as `180` in **Min. preview height**. Previews include the full line of text at that height and may show only part of a tall image. Short memos keep their natural height. Clear the field to restore the three-line preview.
+
+Memo previews show read-only results for embedded SQL queries. Click a result to open and highlight its source block. Choose **Open in Daily Note** on the card to find the memo itself. JavaScript embeds and further embeds inside query results appear as placeholders.
 
 ## Find an older memo
 
-Type keywords in **Search memos** to search Daily Notes across all dates, including those outside the recent feed. SiYuan’s keyword search can find text in a paragraph or nested list. Each matching memo appears once. Expand a long memo to see highlighted text below the fold.
+Type keywords in **Search memos** to search Daily Notes across all dates, including those you haven’t loaded yet. SiYuan’s keyword search can find text in a paragraph or nested list. Each matching memo appears once. Expand a long memo to see highlighted text below the fold.
 
 ![Search results for “bookshop” with highlights on three dates](screenshots/search-en.png)
 
@@ -52,6 +58,7 @@ Use **Clear search** to return to your previous reading position. Click **Refres
 | --- | --- |
 | Add a memo for today | Click **New memo** beside today’s date or double-click blank space in the feed. The double-click always targets today. |
 | Add a memo for an earlier day | Click **Add memo** beside its date. **Back to reading** returns to your position before the first jump, even after several additions. |
+| Find the original block | Hover over a memo and click **Open in Daily Note** in the upper right. SiYuan opens the note and highlights the list item. This also works for search results and read-only memos. |
 | Edit a memo | Click the text. SiYuan saves to the Daily Note as you type. Press `Enter` for a paragraph within the memo. Press `Esc` or click outside the card to leave. |
 | Insert a tag or reference | Type `#`, `((` or `[[` and pick a tag, block or document from SiYuan’s suggestions. Select text to format it. |
 | Delete a memo | Hover over an editable card, click the delete button in the upper right and check the confirmation. Deleting a memo removes every paragraph and nested item in it. |
@@ -61,7 +68,7 @@ New items go at the end of the first top-level list when it is an ordinary bulle
 ### Why can’t I add a memo?
 
 - Check that the writable notebook is selected and open in SiYuan.
-- The notebook needs exactly one Daily Note for that date. Create missing notes in SiYuan. With multiple notes on one date, you can still edit existing memos with a verified source.
+- Only today’s Daily Note is created automatically. Adding a memo for a past date requires an existing note. If several notes share a date, you can still edit existing memos with a verified source, but adding a memo for that date is disabled.
 - If the first list is a task list, numbered list or folded list, use the original note. Memo Flow won’t skip ahead to a later list.
 
 ## Undo and recovery
