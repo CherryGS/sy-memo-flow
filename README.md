@@ -29,6 +29,14 @@ If today’s Daily Note is missing, your first memo creates it using the noteboo
 
 ![Memo Flow settings with the writable notebook selector at the bottom](screenshots/settings-en.png)
 
+## Move a quick note into today’s Daily Note
+
+Right-click one document in the tree and choose **Plugins → Move to today’s memos**. Check the title, writable notebook and date before confirming. The source can be in another open notebook. If today’s Daily Note is missing, confirmation creates it.
+
+The entire body becomes one new memo in its original order, keeping block IDs, tags and nested content. The list item stores the original title in `custom-memo-flow-title`. Other document attributes stay behind. The plugin skips Daily Notes, empty documents, documents with children and documents with indexed references or `siyuan://blocks/` links to the document itself. References to body blocks still work. External and unindexed links cannot be checked.
+
+**The plugin deletes the original document after verifying the move.** Finish editing in other windows first. Changes between the last check and deletion could be lost. If the result is uncertain, inspect both documents before retrying. `Ctrl+Z` cannot undo the move and may undo an earlier action that created the entire list. Before moving, the plugin asks SiYuan to save a history version. SiYuan can report success without saving it. Check data history if you need the original, but recovery is not guaranteed.
+
 ## Quick memo shortcuts
 
 Keep the SiYuan desktop app running, even if it’s minimized. These global shortcuts open a small editor in the center of your screen. You can remap them in SiYuan’s keyboard shortcut settings. They’re unavailable on the web.
