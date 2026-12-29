@@ -1,25 +1,50 @@
 # Memo Flow for SiYuan
 
-[简体中文](README_zh_CN.md) · Desktop app and desktop web · `sy-memo-flow`
+[简体中文](README_zh_CN.md) · [Download the plugin](https://github.com/CherryGS/sy-memo-flow/releases/latest/download/package.zip) · [Report an issue](https://github.com/CherryGS/sy-memo-flow/issues)
 
-Browse the lists in your Daily Notes as a single feed grouped by date. Find a line you wrote this morning or a reading list from last month. **Each memo is a list item in the original Daily Note.** Open the note in SiYuan to keep working on the same blocks.
+Memo Flow brings the lists in your SiYuan Daily Notes together in a feed grouped by date. Both the feed and the quick memo window use **SiYuan’s native editor** to edit the original blocks in your Daily Notes.
 
-![Memo Flow in dark mode with dated groups, tags and a nested bookshop list](screenshots/feed-en.png)
+## Features
 
-## First steps
+- **Native editing.** Most everyday SiYuan editing commands work here. Format selected text, insert tags and block references, edit nested lists or right-click to open SiYuan’s native menus.
+- **Capture an idea.** Press `Alt+Q` to write or `Alt+W` to continue your latest memo, even with SiYuan minimized.
+- **Search across days.** Find a whole reading list with just the word “bookshop.”
+- **Jump to the original.** Open the day’s note from a card and see the list item highlighted in context.
 
-1. Enable **Memo Flow** in SiYuan. Open it from the top bar.
-2. Click the gear beside the search field. Choose a **Writable notebook**. SiYuan saves this choice in the current workspace. Leave it unset to browse and search without writing.
-3. Click **New memo** beside **Today** or double-click blank space in the feed. If today’s Daily Note is missing, Memo Flow creates it using the selected notebook’s Daily Note path and template.
-4. Type a line, press `Esc` to return to the preview, then open the Daily Note to see the new list item.
+> [!WARNING]
+> **Edits and deletions change the original Daily Note.** Deleting a memo removes all its paragraphs and nested items. Undo follows the history of the entire note, so it may undo a more recent edit from another window first.
 
-![Settings for date order, memo order, minimum preview height and the writable notebook](screenshots/settings-en.png)
+![Daily Notes grouped by date, with a bookshop visit and its reading list on one card](screenshots/feed-en.png)
 
-The feed includes Daily Notes from all open notebooks. You can add, edit and delete memos only in the selected notebook. Browsing, searching and refreshing never create Daily Notes. Writing uses the native editor in SiYuan **3.9.1**. Finish editing and resolve any unconfirmed changes before switching notebooks.
+## Quick start
 
-## How a note becomes a feed
+Use the SiYuan desktop app or desktop web interface. **Writing currently requires SiYuan 3.9.1.** You can browse and search without choosing a writable notebook.
 
-Memo Flow reads the date from SiYuan’s Daily Note attributes. It uses the **first top-level list** in each note. Each direct item becomes one memo. Headings are fine. Lists inside quotes or super blocks don’t count.
+1. Download `package.zip` from the [latest release](https://github.com/CherryGS/sy-memo-flow/releases/latest). Extract it to `data/plugins/sy-memo-flow/` in your SiYuan workspace. Check that `plugin.json` and `index.js` sit directly in that folder.
+2. Reload SiYuan, enable the plugin and click **Memo Flow** in the top bar. The feed shows memos from all open notebooks.
+3. Click the gear beside the search field and choose a **Writable notebook**. You can add, edit and delete memos in that notebook only.
+4. Click **New memo** beside **Today**, type “Visit the bookshop on Saturday” and press `Esc` to return to the preview. Hover over the card and click **Open in Daily Note** in the upper right to see the original list item highlighted.
+
+If today’s Daily Note is missing, your first memo creates it using the notebook’s Daily Note path and template. Browsing, searching and refreshing never create notes.
+
+![Memo Flow settings with the writable notebook selector at the bottom](screenshots/settings-en.png)
+
+## Quick memo shortcuts
+
+Keep the SiYuan desktop app running, even if it’s minimized. These global shortcuts open a small editor in the center of your screen. You can remap them in SiYuan’s keyboard shortcut settings. They’re unavailable on the web.
+
+| Shortcut | Command | What opens |
+| --- | --- | --- |
+| `Alt+Q` | Quick memo | A new memo for today. If today’s last memo contains just one blank paragraph, it reopens that memo. |
+| `Alt+W` | Edit latest memo | The last memo on the most recent day with entries, looking back from today. This includes blank memos. If none exist, you’ll see a message. |
+
+Both commands use the original list order in the writable notebook, regardless of how you sort the feed. If you left a blank memo yesterday and haven’t written anything today, `Alt+W` returns to yesterday and `Alt+Q` starts today’s first memo.
+
+Press `Ctrl+Enter` or `Esc` to finish. The window closes once SiYuan confirms the edit. If suggestions are open, `Esc` dismisses them first. Closing keeps blank memos. While you’re editing, either shortcut brings you back to the same window.
+
+## What appears in the feed?
+
+Memo Flow reads the date from SiYuan’s Daily Note attributes. It uses the **first top-level list** in each note. Each direct item becomes a memo, including its paragraphs and nested lists. Headings can precede the list. Lists inside quotes or super blocks don’t count.
 
 ```markdown
 ## Quick notes
@@ -34,61 +59,56 @@ Memo Flow reads the date from SiYuan’s Daily Note attributes. It uses the **fi
 - Pick up a parcel
 ```
 
-This note contributes two memos. Both errands at the bookshop stay together. The parcel belongs to a second list and stays out of the feed.
+This note contributes **two memos**. The walking guide and photography books stay with the bookshop visit. The mint gets its own card. The parcel belongs to the second list and stays out of the feed.
 
-The feed starts with the 30 most recent distinct Daily Note dates. Scroll near the bottom to load 30 earlier dates at a time. If you choose oldest first in **Date order**, scroll up instead. You can also click **Load older memos**.
+**New memo** and **Add memo** append to the first list. If there’s no top-level list, Memo Flow creates a bullet list at the start of the note. Memos, tags and block references stay in the original Daily Note. You can still edit them in SiYuan after disabling the plugin.
 
-In settings, **Memo order** controls the order within each day. Neither setting rearranges the original list.
+## Find and edit memos
 
-Long memos show the first three lines by default. In settings, enter a pixel value such as `180` in **Min. preview height**. Previews include the full line of text at that height and may show only part of a tall image. Short memos keep their natural height. Clear the field to restore the three-line preview.
+Search covers all open notebooks, including dates you haven’t loaded. In the example above, searching for “photography” brings up the entire bookshop memo. Each memo appears once. Use **Clear search** to return to your previous reading position.
 
-Memo previews show read-only results for embedded SQL queries. Click a result to open and highlight its source block. Choose **Open in Daily Note** on the card to find the memo itself. JavaScript embeds and further embeds inside query results appear as placeholders.
+![Three memos matching “bookshop” with highlights and the nested reading list intact](screenshots/search-en.png)
 
-## Find an older memo
-
-Type keywords in **Search memos** to search Daily Notes across all dates, including those you haven’t loaded yet. SiYuan’s keyword search can find text in a paragraph or nested list. Each matching memo appears once. Expand a long memo to see highlighted text below the fold.
-
-![Search results for “bookshop” with highlights on three dates](screenshots/search-en.png)
-
-Use **Clear search** to return to your previous reading position. Click **Refresh** to repeat the current search after changes to the original notes.
-
-## Capture and edit
-
-| Task | How |
+| Task | What to do |
 | --- | --- |
-| Add a memo for today | Click **New memo** beside today’s date or double-click blank space in the feed. The double-click always targets today. |
-| Add a memo for an earlier day | Click **Add memo** beside its date. **Back to reading** returns to your position before the first jump, even after several additions. |
-| Find the original block | Hover over a memo and click **Open in Daily Note** in the upper right. SiYuan opens the note and highlights the list item. This also works for search results and read-only memos. |
-| Edit a memo | Click the text. SiYuan saves to the Daily Note as you type. Press `Enter` for a paragraph within the memo. Press `Esc` or click outside the card to leave. |
-| Insert a tag or reference | Type `#`, `((` or `[[` and pick a tag, block or document from SiYuan’s suggestions. Select text to format it. |
-| Delete a memo | Hover over an editable card, click the delete button in the upper right and check the confirmation. Deleting a memo removes every paragraph and nested item in it. |
+| Write about today | Click **New memo** or double-click blank space in the feed. A double-click always targets today, even when you’re reading older notes. |
+| Add to an earlier day | Click **Add memo** beside the date. After several additions, **Back to reading** returns you to where you were before the first jump. |
+| Edit text or add a reference | Click the text. SiYuan saves as you type. In a plain paragraph, press `Enter` to start another paragraph. Type `#`, `((` or `[[` for tags and references. Press `Esc` or click outside the card to leave. |
+| See changes from another window | Click **Refresh**. If you’re searching, this repeats the current search. |
+| Delete a memo | Hover over an editable card, click the delete button in the upper right and check the contents before confirming. |
 
-New items go at the end of the first top-level list when it is an ordinary bullet list. If there is no top-level list, Memo Flow creates one at the beginning of the note. Leaving a new item blank keeps an **(Empty memo)** that you can fill in later.
+The feed starts with the 30 most recent Daily Note dates. Scroll down to load 30 more, or scroll up if you’ve put the oldest dates first. You can also click **Load older memos**.
 
-### Why can’t I add a memo?
+**Date order** and **Memo order** affect only the feed. Long memos show three lines by default. Set **Min. preview height** in pixels or clear it to restore the default.
 
-- Check that the writable notebook is selected and open in SiYuan.
-- Only today’s Daily Note is created automatically. Adding a memo for a past date requires an existing note. If several notes share a date, you can still edit existing memos with a verified source, but adding a memo for that date is disabled.
-- If the first list is a task list, numbered list or folded list, use the original note. Memo Flow won’t skip ahead to a later list.
+## FAQ
 
-## Undo and recovery
+### Why can I read memos but not add one?
 
-**Undo and redo follow the history of the entire Daily Note.** The short-lived undo button after deletion reverses the note’s latest change. If someone edits it after the deletion, their edit may be undone first. Use **Go to memo** to inspect the affected item.
+Check your SiYuan version and make sure the writable notebook is selected and open. Adding to a past date requires an existing Daily Note. If the notebook has several Daily Notes for that date, adding a memo is disabled. If the first list is a task list, numbered list or folded list, edit the original note. Memo Flow won’t skip to the next list.
 
-Avoid editing the same memo in two windows at once. Switching notebooks cannot recall writes already sent to SiYuan. A final check runs before deletion, but content added immediately after that check can also be deleted and may be unrecoverable through undo. Other plugins and unfamiliar native commands can act beyond the current card.
+### Where do embedded results come from?
 
-If a write is unconfirmed, keep the window open. Use **Retry** to check the source again, or **Copy text and refresh** to keep your text. **Refresh without copying** discards unconfirmed input on a successful reload. If you are unsure whether a memo was added, refresh and inspect the original note before trying again.
+Cards show read-only results for embedded SQL queries. Click a result to open its source block or **Open in Daily Note** to locate the memo itself. JavaScript embeds and further embeds inside query results appear as placeholders.
 
-## Manual installation
+### How do I keep an unconfirmed edit?
 
-1. Download [package.zip](https://github.com/CherryGS/sy-memo-flow/releases/latest/download/package.zip) from the [latest release](https://github.com/CherryGS/sy-memo-flow/releases/latest).
-2. Extract it into `data/plugins/sy-memo-flow/` in your SiYuan workspace. Check that `plugin.json` and `index.js` sit directly inside that folder.
-3. Reload SiYuan and enable **Memo Flow**. The interface follows SiYuan’s language and uses Simplified Chinese for Chinese locales and English otherwise.
+Keep the window open. If you have unsaved text, follow the message you see.
 
-## Feedback
+- **Could not read the Daily Note.** Click **Copy current text** to back up your work, then click **Retry**.
+- **Editing stopped.** Choose **Copy text and refresh** to keep your text. **Refresh without copying** discards unconfirmed input on a successful reload.
+
+If you’re unsure whether a memo was added, refresh and check the original note before trying again.
+
+### Which actions need extra care?
+
+- Memo Flow limits some commands that could affect other memos. To merge two memos or change their order in the note, choose **Open in Daily Note**.
+- Avoid editing the same memo in two windows. Content added after the final deletion check can be deleted too, and undo may not restore it.
+- Resolve pending edits before switching notebooks. Switching cannot recall writes already sent to SiYuan.
+- Check the scope of commands from other plugins and unfamiliar SiYuan commands. They can affect content outside the current card.
+
+## Feedback and license
 
 [Open an issue](https://github.com/CherryGS/sy-memo-flow/issues) with your SiYuan and plugin versions, platform and steps to reproduce the problem. Remove private note content from examples and screenshots.
 
-## License
-
-Memo Flow is closed source. You may use the plugin and redistribute the complete, unchanged official `package.zip`. See the [license](LICENSE) for details. Third-party components retain their own licenses.
+Memo Flow is closed source. You may install and use it and redistribute the complete, unchanged official `package.zip`. See the [license](LICENSE) for details. Third-party components retain their own licenses.
